@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project 75</title>
+<style>
+:root{--bg:#0b0c0b;--p:#191b1a;--l:#343836;--t:#fff;--m:#b4bab6;--s:#4dff5e;--c:#3fd0ff;--r:#cdb0ff;--on:#060806}
+[data-theme="1"]{--bg:#0a1228;--p:#152042;--l:#2f3f70;--m:#b5c1e2;--s:#ffd23f;--c:#4fe0d0;--r:#ffa3c4}
+[data-theme="2"]{--bg:#eef1ee;--p:#fff;--l:#c3cac5;--t:#0d120f;--m:#4a534d;--s:#0b6b2c;--c:#0b55b5;--r:#7630ad;--on:#fff}
+.s{--k:var(--s)}.c{--k:var(--c)}.r{--k:var(--r)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:500 16px/1.45 Inter,"SF Pro Display","Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{background:var(--p);border:1px solid var(--l);border-radius:10px;min-height:44px;padding:8px 16px;font-weight:700;cursor:pointer}
+button:hover{box-shadow:0 0 0 1px var(--t)}:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+[aria-pressed=true]{background:var(--t);color:var(--bg)}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3{line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1{font-size:34px}h2{font-size:22px;margin-bottom:14px}small,.m{color:var(--m);font-size:14px}
+aside{padding:28px 16px;border-right:1px solid var(--l);display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{font-size:25px;font-weight:900;line-height:1;letter-spacing:-.03em;margin:0 8px 24px}.logo b{display:block;font-size:68px;color:var(--s)}
+aside nav{display:grid;gap:6px}aside nav button{text-align:left;background:none;border-color:transparent}
+aside nav [aria-pressed=true]{background:var(--s);color:var(--on)}
+.themes{margin-top:auto;display:grid;gap:6px}
+main{padding:28px 32px 48px;max-width:1320px;width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:22px 0}
+.strip button{padding:10px 6px;border-top:5px solid var(--k);line-height:1.25}.strip b{display:block;font-size:24px}.strip span{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:24px}.stats b{display:block;font-size:52px;line-height:1;font-weight:900;letter-spacing:-.04em}.stats i{font-style:normal;font-size:22px;color:var(--m);letter-spacing:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.card{background:var(--p);border-radius:18px;overflow:hidden}.pad{padding:22px 24px}
+.hero{background:var(--k);color:var(--on);padding:26px 24px}.hero h2{font-size:44px;margin:4px 0 8px}
+.big{width:100%;min-height:68px;font-size:23px;font-weight:900;background:var(--on);color:var(--k);border:0;margin-top:18px}
+ol{list-style:none;padding:0}li{border-bottom:1px solid var(--l);padding:10px 0;display:flex;gap:12px;align-items:center}li>div{flex:1;min-width:0}li>a{padding:12px 0}
+.n{width:44px;padding:0;flex:none}.n[aria-pressed=true]{background:var(--k,var(--s));color:var(--on)}
+.why{margin-top:12px;font-size:14px;color:var(--m)}
+.stop{border:2px solid #ff5a4f;border-radius:14px;padding:16px 18px;margin-top:18px}
+.tl{border-left:3px solid var(--l);margin-left:7px;padding-left:22px}.tl article{position:relative;padding-bottom:24px}
+.tl article:before{content:"";position:absolute;left:-32px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--m)}.tl .ate:before{background:var(--s);border-color:var(--s)}
+.tl .row{margin-top:10px}.day{width:100%;display:grid;grid-template-columns:110px 1fr auto;gap:16px;text-align:left;border-left:8px solid var(--k);margin-bottom:10px;padding:16px;align-items:center}.day b{font-size:19px}
+label{display:block;font-weight:700;margin-bottom:14px}input,textarea{width:100%;background:var(--bg);border:1px solid var(--m);border-radius:10px;padding:12px;margin-top:6px;font-weight:500}
+textarea{min-height:560px;resize:vertical}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body{display:flex;flex-direction:column}main{padding:max(18px,env(safe-area-inset-top)) 16px 24px}h1{font-size:28px}
+aside{order:1;position:static;height:auto;border:0;padding:0 16px 110px}.logo{display:none}
+aside nav{position:fixed;inset:auto 0 0;z-index:2;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--l);padding:8px 8px max(8px,env(safe-area-inset-bottom))}aside nav button{text-align:center;padding:4px;font-size:14px}.themes{margin:0;grid-template-columns:repeat(3,1fr)}.themes small{grid-column:1/-1}.themes button{padding:2px}
+.strip{gap:4px}.strip button{padding:8px 0}.strip b{font-size:19px}.strip span{font-size:11px}.stats{grid-template-columns:1fr 1fr;gap:16px}.hero h2{font-size:36px}.day{grid-template-columns:1fr auto}.day>:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<aside></aside><main></main>
+<script>
+const KEY='project75'; // Never change this name: your saved check-offs live under it.
+let S={done:{},rate:{},short:{},step:{},swap:{},eat:{},buy:{},chk:{},theme:0};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const date=n=>new Date(2026,11,26+n),fmt=(n,o={weekday:'short',day:'numeric',month:'short'})=>date(n).toLocaleDateString('en-GB',o);
+const now=()=>Math.round((new Date().setHours(0,0,0,0)-date(0))/864e5),clamp=n=>Math.max(0,Math.min(27,n));
+let real=now(),n=clamp(real),view='Today';
+
+const CDC='https://www.cdc.gov/physical-activity-basics/',HV='https://nutritionsource.hsph.harvard.edu/',ML='https://medlineplus.gov/ency/article/002458.htm';
+const WHY={s:['Lifting helps you maintain or build muscle and strength.','CDC',CDC+'benefits/index.html'],
+c:['About 150 minutes of moderate activity a week lowers the risk of heart disease and stroke.','CDC',CDC+'benefits/index.html'],
+w:['Walking fast counts as moderate activity.','CDC',CDC+'adding-adults/what-counts.html'],
+r:['Yoga may help with stress and sleep.','NIH','https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety']};
+const WALK=[30,35,40,30],CARD=[25,35,40,30],FIN=[10,10,15,10],DRINK=['Halve your usual amount','At most 3','At most 1','0 to 1'];
+const R='8–12 reps',LIFT={2:['A',[['Goblet squat',R],['Chest press',R],['Seated cable row',R],['Leg curl','10–12 reps'],['Shoulder press',R],['Plank','20–40 sec']],[0,1,2]],
+4:['B',[['Dumbbell Romanian deadlift',R],['Lat pulldown',R],['Incline dumbbell press',R],['Leg press','10–12 reps'],['Lateral raise','12–15 reps'],['Biceps curl','10–15 reps'],['Dead bug','8 each side']],[0,1,2]],
+6:['C',[['Leg press',R],['One-arm dumbbell row','8–12 each side'],['Machine chest press',R],['Hip thrust','10–12 reps'],['Triceps pushdown','10–15 reps'],['Calf raise','12–15 reps'],['Cable core press','10 each side','Pallof press']],[0,1,3]]};
+const YOGA=['Yoga cool-down','15 min: cat-cow, down dog, low lunge, cobra, seated twist, child’s pose, lie still','15 minute gentle yoga cool down'];
+// A step is [name, detail, YouTube search if different from the name]
+function workout(n){
+  const w=n/7|0,d=n%7,sh=S.short[n],L=LIFT[d],talk='Effort: you can talk but not sing.';
+  if(d==1)return{k:'r',t:'Rest + yoga',mins:15,cardio:0,effort:'Effort: a gentle stretch, never pain.',why:['r'],steps:[['Cat-cow','2 min with slow breathing'],['Downward dog','2 min, bend your knees if needed'],['Low lunge','3 min, both sides'],['Cobra pose','2 min of slow repeats'],['Seated twist','2 min, both sides'],['Child’s pose','2 min'],['Savasana','2 min lying still']]};
+  if(L){const sets=i=>[2,i<3?3:2,3,2][w],tot=L[1].reduce((a,_,i)=>a+sets(i),0);
+    return{k:'s',t:'Strength '+L[0],mins:sh?15:Math.min(90,Math.round((25+FIN[w]+tot*2.5)/5)*5),cardio:sh?0:FIN[w],why:sh?['s']:['s','c','r'],
+    effort:'Effort: stop each set with about 2 good reps left. '+(sh?'Rest only as needed.':'Rest 60–120 sec.')+(w==3?' Lighter week: week 3 weights, fewer sets.':''),
+    steps:sh?[['Warm-up','3 min easy cardio and bodyweight squats','dynamic warm up bodyweight squat'],...L[2].map(i=>[L[1][i][0],L[1][i][1]+', then the next move. Rotate for 12 min total',L[1][i][2]])]
+    :[['Warm-up','10 min: 5 min easy cardio, arm circles, hip hinges, bodyweight squats, one light set','dynamic warm up arm circles hip hinge bodyweight squat'],...L[1].map((e,i)=>[e[0],sets(i)+' sets × '+e[1],e[2]]),['Moderate cardio',FIN[w]+' min incline walk, bike or cross-trainer','incline treadmill walking form'],YOGA]}}
+  const walk=d==0,m=(walk?WALK:CARD)[w],q=walk?'brisk walking technique':'incline treadmill walking form',act=walk?'Brisk walk':'Incline walk, bike or cross-trainer';
+  const extra=walk?[]:d==3?[['Plank','2 rounds × 20–40 sec'],['Dead bug','2 rounds × 8 each side'],['Side plank','2 rounds × 20 sec each side']]:[['Hip flexor stretch','2–3 min'],['Hamstring stretch','2–3 min'],['Doorway chest stretch','2–3 min'],['Thoracic rotation','2–3 min for your upper back']];
+  return{k:'c',t:walk?'Brisk walk':d==3?'Cardio + core':'Cardio + mobility',mins:sh?15:m+(walk?20:30),cardio:sh?10:m,effort:talk+(extra.length&&!sh?d==3?' End core sets while your form is still good.':' Stretch gently, never into pain.':''),why:sh?[walk?'w':'c']:[walk?'w':'c','r'],
+  steps:sh?[['Warm-up','3 min easy',q],[act,'10 min brisk',q],['Cool-down','2 min easy',q]]:[['Warm-up','5 min easy',q],[act,m+' min at a steady pace',q],...extra,YOGA]};
+}
+const LEG=['The protein and fibre in legumes may help you feel fuller.','Harvard',HV+'legumes-pulses/'];
+// Meal: [time, name, default, swap, why]. An option is [text, kcal, protein, groceries, its own why if different]
+const MEALS=[['7:20 AM','Before training',['1 slice whole-wheat toast + 1 tsp peanut butter',130,5,{'Whole-wheat bread|slices':1,'Peanut butter|g':5}],['1 apple + 5 almonds',125,2,{'Apples|':1,'Almonds|':5}],['Carbohydrate before exercise helps when a session runs over an hour.','MedlinePlus',ML]],
+['9:30 AM','After training',['250 ml protein milk (no cocoa)',160,25,{'Protein milk, no cocoa|ml':250}],['200 g plain Greek yogurt',160,18,{'Plain Greek yogurt|g':200}],['Protein supports muscle growth and tissue repair.','MedlinePlus',ML]],
+['10:00 AM','Breakfast',['2 small paneer paranthas + masala chaach',530,25,{'Atta|g':60,'Paneer|g':75,'Oil|ml':5,'Plain curd|g':80}],['2 moong dal chillas with 50 g paneer + chaach + an orange',520,27,{'Moong dal|g':60,'Paneer|g':50,'Oil|ml':5,'Plain curd|g':80,'Oranges|':1},LEG],['The bran and fibre in whole grains help keep blood sugar steady.','Harvard',HV+'what-should-you-eat/whole-grains/']],
+['2:00 PM','Lunch',['2 rotis, large bowl of thick dal, rajma or chole, sabzi + 150 g plain curd',650,25,{'Atta|g':60,'Dal, rajma or chole (dry)|g':50,'Vegetables|g':150,'Oil|ml':10,'Plain curd|g':150}],['1 katori rice, rajma or chole + paneer sabzi',650,25,{'Rice|g':50,'Dal, rajma or chole (dry)|g':50,'Paneer|g':50,'Vegetables|g':150,'Oil|ml':10}],LEG],
+['5:30 PM','Snack',['40 g roasted chana + an orange',210,9,{'Roasted chana|g':40,'Oranges|':1}],['Sprouts chaat with onion, tomato and lemon',200,11,{'Moong for sprouting|g':40,'Vegetables|g':100}],LEG],
+['10:15 PM','Dinner',['2 rotis, 1 bowl dal + bhurji with 100 g firm tofu and vegetables',575,30,{'Atta|g':60,'Dal, rajma or chole (dry)|g':30,'Firm tofu|g':100,'Vegetables|g':150,'Oil|ml':10}],['Soya chunk vegetable pulao + 150 g curd',525,30,{'Soya chunks|g':40,'Rice|g':50,'Vegetables|g':150,'Oil|ml':8,'Plain curd|g':150}],['Soy is a complete protein, with all nine essential amino acids.','Harvard',HV+'soy/']]];
+const TIPS=['Your health comes before any streak.','Slept badly? Use the 15-minute version today.','Drink water before you feel thirsty.','Good form beats a heavier weight.','Feeling ill? Rest. The plan will wait.','Eat enough to train well. Do not skip meals.','Mild soreness is normal. Sharp pain is not.','Protect your 8 hours of sleep.','Warm up every time, even when you are late.','One missed day changes nothing. Carry on tomorrow.','Weight moves up and down daily. Watch the weekly trend.','Weak or unusually tired? Eat about 200 kcal more.','Check labels for banana, cocoa and cucumber.','Breathe out as you lift. Never hold your breath.'];
+const ASK=['Hunger','Energy','Sleep','Soreness','Schedule changes','Weight (kg, optional)'],RATE=['Too easy','Just right','Too hard'];
+
+const why=([t,s,u])=>`<p class="why"><b>Why:</b> ${t} <a href="${u}" target="_blank" rel="noopener">${s}</a></p>`;
+const tog=(map,key,label,c='')=>`<button class="${c}" data-t="${map}|${key}" aria-pressed="${!!S[map][key]}">${label}</button>`;
+const week=()=>Array.from({length:7},(_,i)=>(n/7|0)*7+i),opt=(d,i)=>MEALS[i][S.swap[d+'-'+i]?3:2];
+const range=()=>fmt(week()[0],{day:'numeric',month:'short'})+' to '+fmt(week()[6],{day:'numeric',month:'short'});
+function stats(){const W=week(),f=W.filter(d=>S.done[d]),w=n/7|0;return{all:f.filter(d=>d%7!=1).length,str:f.filter(d=>LIFT[d%7]).length,min:f.reduce((a,d)=>a+workout(d).cardio,0),goal:WALK[w]+2*CARD[w]+3*FIN[w],eat:W.reduce((a,d)=>a+MEALS.filter((_,i)=>S.eat[d+'-'+i]).length,0)}}
+function summary(){const s=stats(),c=S.chk[n/7|0]||{};return[`Project 75, week ${(n/7|0)+1} (${range()})`,'',`Workouts done: ${s.all} of 6`,...week().map(d=>`- ${fmt(d)}, ${workout(d).t}: ${S.done[d]?'done'+(S.short[d]?' (short version)':'')+', '+(S.rate[d]||'not rated'):'not done'}`),`Moderate cardio: ${s.min} of ${s.goal} min`,`Meals eaten: ${s.eat} of 42`,'',...ASK.map((a,i)=>`${a.replace(', optional','')}: ${c[i]||(i==5?'not tracked':'not filled in')}`)].join('\n')}
+
+const V={
+Today(){const o=workout(n),s=stats(),E=MEALS.map((_,i)=>S.eat[n+'-'+i]?opt(n,i):[0,0,0]),sum=j=>E.reduce((a,e)=>a+e[j],0),big=(v,g,l)=>`<div><b>${v}<i> / ${g}</i></b><small>${l}</small></div>`;
+return`<div class="strip">${week().map(d=>`<button class="${workout(d).k}" data-n="${d}" aria-pressed="${d==n}">${fmt(d,{weekday:'short'})}<b>${date(d).getDate()}</b><span>${S.done[d]?'✓ Done':{s:'Strength',c:'Cardio',r:'Rest'}[workout(d).k]}</span></button>`).join('')}</div>
+<div class="stats">${big(s.all,6,'Workouts this week')+big(s.str,3,'Strength sessions')+big(s.min,s.goal,'Cardio minutes')+big(s.eat,42,'Meals eaten')}</div>
+<div class="cols"><section><div class="card ${o.k}"><div class="hero"><b>${o.mins} minutes</b><h2>${o.t}</h2><p>${o.effort}</p>
+<button class="big" data-t="done|${n}">${S.done[n]?'✓ Done. Tap to undo':'Mark done'}</button></div>
+<div class="pad"><div class="row">${n%7==1?'':tog('short',n,'Short on time?')}${RATE.map(r=>`<button data-r="${r}" aria-pressed="${S.rate[n]==r}">${r}</button>`).join('')}</div>
+${S.rate[n]&&o.k!='r'?`<p class="why">${{'Too easy':o.k=='s'?'Next time, add the smallest weight available.':'Next time, go slightly faster while you can still talk.','Just right':'Keep the same effort next time.','Too hard':o.k=='s'?'Next time, use a lighter weight or do one set fewer.':'Next time, slow down or use the 15-minute version.'}[S.rate[n]]}</p>`:''}
+<ol style="margin-top:12px">${o.steps.map((x,i)=>`<li>${tog('step',n+(S.short[n]?'s':'f')+i,i+1,'n')}<div><b>${x[0]}</b><br><small>${x[1]}</small></div><a href="https://www.youtube.com/results?search_query=${encodeURIComponent((x[2]||x[0])+' proper form')}" target="_blank" rel="noopener" aria-label="Demo of ${x[0]} on YouTube">Demo</a></li>`).join('')}</ol>${o.why.map(k=>why(WHY[k])).join('')}</div></div>
+<div class="stop"><h3>Stop right away if you feel</h3><p style="margin-top:8px"><b>Chest pain, dizziness, faintness or sharp joint pain.</b> For chest pain or fainting, call emergency services (112 in India). For the others, stop for the day and see a doctor before training again if it returns or does not settle.</p></div></section>
+<section><h2>Meals</h2><p class="m" style="margin:-6px 0 18px"><b>${sum(1)}</b> of about 2,200 kcal, <b>${sum(2)} g</b> of 120 g protein eaten. Values are estimates. Keep out banana, chocolate and cucumber.</p>
+<div class="tl">${MEALS.map((m,i)=>{const p=opt(n,i),k=n+'-'+i;return`<article class="${S.eat[k]?'ate':''}"><small>${m[0]}</small><h3>${n%7==1&&i<2?['Early bite','Mid-morning'][i]:m[1]}</h3><p style="margin-top:6px">${p[0]}</p><small>${p[1]} kcal, ${p[2]} g protein</small><div class="row">${tog('eat',k,S.eat[k]?'✓ Eaten':'Mark eaten')}<button data-t="swap|${k}">${S.swap[k]?'Swap back':'Swap meal'}</button></div>${why(p[4]||m[4])}</article>`}).join('')}</div></section></div>`},
+Week(){return`<p style="margin:20px 0">Sugary drinks this week: <b>${DRINK[n/7|0]}</b></p>${week().map(d=>{const o=workout(d);return`<button class="day ${o.k}" data-n="${d}"><span>${fmt(d)}</span><span><b>${o.t}</b><br><small>${o.mins} min${o.cardio?', '+o.cardio+' min moderate cardio':''}</small></span><span>${S.done[d]?'✓ '+(S.rate[d]||'Done'):'Open'}</span></button>`}).join('')}`},
+Groceries(){const g={};week().forEach(d=>MEALS.forEach((_,i)=>{if(i!=3||d%7<2)for(const[k,q]of Object.entries(opt(d,i)[3]))g[k]=(g[k]||0)+q}));
+const L=Object.entries(g).sort().map(([k,q])=>{const[a,u]=k.split('|');return[a,q>=1000&&u!='slices'?+(q/1000).toFixed(2)+(u=='g'?' kg':' litres'):q+' '+u]});
+return`<p class="m" style="margin:20px 0">Amounts follow your meal swaps. Weekday lunches come from the cafeteria, so they are not included.</p><ol class="card pad">${[...L,['Lemons, onions, ginger, coriander','as needed'],['Salt and spices','as needed']].map(([a,q])=>`<li>${tog('buy',(n/7|0)+'-'+a,S.buy[(n/7|0)+'-'+a]?'✓':'<span aria-hidden="true">&nbsp;</span>','n').replace('data-t',`aria-label="${a}" data-t`)}<div><b>${a}</b></div><span>${q}</span></li>`).join('')}</ol>`},
+'Check-in'(){const c=S.chk[n/7|0]||{};return`<div class="cols" style="margin-top:22px"><section>${ASK.map((a,i)=>`<label>${a}<input data-c="${i}" value="${esc(c[i])}" ${i==5?'inputmode="decimal"':''}></label>`).join('')}<p class="m">Losing more than 0.9 kg a week after week 1, or feeling weak? Eat about 200 kcal more a day. If dizziness continues, stop training and see a doctor.</p></section>
+<section><h2>Your week</h2><textarea id="sum" readonly aria-label="Weekly summary">${esc(summary())}</textarea><button class="big s" style="background:var(--s);color:var(--on)" data-copy>Copy</button></section></div>`}};
+
+function draw(){
+  document.documentElement.dataset.theme=S.theme;
+  $('aside').innerHTML=`<div class="logo">PROJECT<b>75</b></div><nav aria-label="Main">${Object.keys(V).map(v=>`<button data-v="${v}" aria-pressed="${v==view}">${v}</button>`).join('')}</nav><div class="themes"><small>Theme</small>${['Neon','Midnight','Daylight'].map((t,i)=>`<button data-h="${i}" aria-pressed="${S.theme==i}">${t}</button>`).join('')}</div>`;
+  const day=view=='Today',st=day?1:7,home=clamp(real);
+  $('main').innerHTML=`<header class="row sp"><div><h1>${day?fmt(n,{weekday:'long',day:'numeric',month:'long'}):view}</h1><p class="m">Week ${(n/7|0)+1} of 4, ${range()}${real!=home?'. Your plan runs 26 December to 22 January':''}</p></div>
+<div class="row"><button data-n="${clamp(n-st)}" data-keep ${n-st<0?'disabled style="opacity:.4"':''} aria-label="Previous ${day?'day':'week'}">←</button><button data-n="${home}" data-keep>${day?'Today':'This week'}</button><button data-n="${clamp(n+st)}" data-keep ${n+st>27?'disabled style="opacity:.4"':''} aria-label="Next ${day?'day':'week'}">→</button></div></header>
+${day?`<p style="margin-top:14px"><b>Health first:</b> ${TIPS[n%14]}</p>`:''}${V[view]()}`;
+}
+document.onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=[...document.querySelectorAll('button')].indexOf(b);
+  if('copy'in d){const a=$('#sum');try{await navigator.clipboard.writeText(a.value)}catch(x){a.select();document.execCommand('copy')}b.textContent='Copied';return}
+  if(d.t){const[m,k]=d.t.split('|');S[m][k]?delete S[m][k]:S[m][k]=1}
+  if(d.r){S.rate[n]==d.r?delete S.rate[n]:S.rate[n]=d.r}
+  if(d.h)S.theme=+d.h;
+  if(d.n){n=+d.n;if(!('keep'in d))view='Today'}
+  if(d.v)view=d.v;
+  save();draw();document.querySelectorAll('button')[i]?.focus({preventScroll:true});if(d.v||d.n)scrollTo(0,0);
+};
+document.oninput=e=>{const i=e.target.dataset.c;if(i==null)return;(S.chk[n/7|0]??={})[i]=e.target.value;save();$('#sum').value=summary()};
+document.onvisibilitychange=()=>{if(!document.hidden&&now()!=real){real=now();n=clamp(real);draw()}};
+draw();
+</script>
+</body>
+</html>
